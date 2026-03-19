@@ -1,0 +1,56 @@
+/*Goal: Given an array and a number k, find the highest sum of any k consecutive elements.
+Focus: Learn to "slide" the window by adding the new element and subtracting the one that just left.*/
+#include <iostream>
+#include <vector> // Required to use .size()
+#include <algorithm> // Required for max()
+using namespace std;
+int maxsum(vector<int> &s, int k) {
+    if (s.size() < k) return 0; // Guard against small arrays
+    int currentMax = 0;
+    int ku = 0;
+    while (ku <= s.size() - k) {
+        int summ = 0;
+        for (int i = ku; i < ku + k; i++) {
+            summ = summ + s[i];
+        }
+        if (currentMax < summ) {
+            currentMax = summ;
+        }
+        ku++;
+    }
+    return currentMax;
+}
+
+int main() {
+    vector<int> arr = {1, 4, 5, 6, 7, 8};
+    int k = 3;
+    cout << "Maximum sum: " << maxsum(arr, k) << endl;
+    return 0;
+}
+//Optimized the code into O(N)
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+int maxsum(vector<int> &s, int k) {
+    if (s.size() < k) return 0;
+    int summ = 0;
+    for (int i = 0; i < k; i++) {
+        summ += s[i];
+    }
+    int current_max = summ;
+    for (int ku = k; ku < s.size(); ku++) {
+        summ = summ + s[ku] - s[ku - k];
+        if (current_max < summ) {
+            current_max = summ;
+        }
+    }
+    return current_max;
+}
+int main() {
+    vector<int> s = {1, 4, 5, 6, 7, 8};
+    int k = 3;
+    cout<<"Maximum sum:"<<axsum(s, k)<<endl;
+    return 0;
+}
+
